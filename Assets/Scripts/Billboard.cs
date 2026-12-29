@@ -11,7 +11,6 @@ public class Billboard : MonoBehaviour
 
     void LateUpdate()
     {
-        // Kameranın rotasyonunu direkt kopyala (en stabil yöntem)
         transform.rotation = cam.rotation;
     }
 }

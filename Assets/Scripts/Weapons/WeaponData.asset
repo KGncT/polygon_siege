@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: WeaponData
   m_EditorClassIdentifier: Assembly-CSharp::WeaponDataSO
   fireRate: 0
+  muzzleEffectPrefab: {fileID: 1575262713244903697, guid: c56e5ed161e8222f885951be74cda339, type: 3}
   projectilePrefab: {fileID: 4347755235485839549, guid: c70ae965149ddc46192a39c063ddf3cc, type: 3}
   audio:
     shoot:

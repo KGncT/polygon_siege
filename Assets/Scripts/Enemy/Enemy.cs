@@ -14,6 +14,7 @@ public class Enemy : MonoBehaviour
 
     [SerializeField] private GameObject model; 
     [SerializeField] private Animator animator;
+    [SerializeField] private GameObject starEmitterPrefab;
     private bool isWalking => Vector3.Distance(transform.position, target.position) > enemyData.attackRange;
 
     // EnemySpawner tarafından spawn edilirken çağrılır
@@ -91,7 +92,8 @@ public class Enemy : MonoBehaviour
         UpdateHealthbar();
         if (currentHealth <= 0f)
         {
-            ScoreManager.Instance.AddScore(enemyData.scoreValue);
+            // ScoreManager.Instance.AddScore(enemyData.scoreValue);
+            StarEmitter.EmitStars(transform.position, enemyData.scoreValue/10); // scoreValue 10'un katları olacak şekilde ayarlanmalı
             Instantiate(enemyData.deathEffectPrefab, transform.position, Quaternion.identity);
             AudioManager.Instance.Play(enemyData.audio.death);
             Die();
@@ -101,7 +103,7 @@ public class Enemy : MonoBehaviour
     private void Die()
     {
         // ScoreManager.Instance?.AddScore(data.scoreValue);
-        
+        StarEmitter.EmitStars(transform.position, 3);
         returnToPool?.Invoke(this);
     }
 

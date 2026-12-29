@@ -13,6 +13,10 @@ public class WeaponDataSO : ScriptableObject
 {
     [Header("Stats")]
     public float fireRate;
+    public int ammoCapacity;
+    public int ammoBackpackCapacity;
+    public int ammoMax;
+    public GameObject muzzleEffectPrefab;
     public PlayerProjectile projectilePrefab;
     // ...diğer weapon özellikleri
 

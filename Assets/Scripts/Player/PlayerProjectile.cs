@@ -4,10 +4,7 @@ using System.Collections.Generic;
 [RequireComponent(typeof(Rigidbody))]
 public class PlayerProjectile : MonoBehaviour
 {
-    [SerializeField] private float speed = 20f;
-    [SerializeField] private float maxRange = 15f;
-    [SerializeField] private float damage = 10f;
-
+    [SerializeField] private ProjectileDataSO projectileData;
     private float currentSpeed;
     private float currentRange;
     private float currentDamage;
@@ -29,13 +26,13 @@ public class PlayerProjectile : MonoBehaviour
         returnToPool = returnCallback;
         spawnPosition = transform.position;
 
-        currentDamage = damage * damageMultiplier;
-        currentSpeed = speed * speedMultiplier;
-        currentRange = maxRange * rangeMultiplier;
+        currentDamage = projectileData.damage * damageMultiplier;
+        currentSpeed = projectileData.speed * speedMultiplier;
+        currentRange = projectileData.maxRange * rangeMultiplier;
         pierceLeft = pierce;
         hitColliders.Clear();
 
-        rb.linearVelocity = transform.forward * speed;
+        rb.linearVelocity = transform.forward * currentSpeed;
     }
 
     private void OnEnable()

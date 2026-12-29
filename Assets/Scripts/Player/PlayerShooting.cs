@@ -1,34 +1,37 @@
 using UnityEngine;
 using System.Collections;
+using TMPro;
 
 public class PlayerShooting : MonoBehaviour
 {
     [SerializeField] private OnScreenJoystick aimJoystick;
     // [SerializeField] private PlayerProjectile projectilePrefab;
     [SerializeField] private WeaponDataSO weaponData;
-    [SerializeField] private GameObject muzzleEffectPrefab;
+    // [SerializeField] private ProjectileDataSO projectileData;
+    // [SerializeField] private GameObject muzzleEffectPrefab;
     [SerializeField] private Transform shootingPoint;
-    [SerializeField] private Transform playerBody; // rotate edilecek karakter
+    [SerializeField] private Transform model; 
     [SerializeField] private float fireRate = 0.15f;
     [SerializeField] private int prewarmCount = 20;
     [SerializeField] private float spreadStep = 8f; // angles between multiple projectiles;
+    [SerializeField] private TMP_Text ammoText;
 
 
     private ParticleSystem muzzleEffect;
-    private GameObject muzzleEffectObj;
     private ObjectPool<PlayerProjectile> projectilePool;
     private Coroutine fireRoutine;
     private bool isFiring = false;
     private Animator animator;
     private PlayerStats stats;
     private CameraRelativeInput cameraRelative;
+    private int currentAmmo;
     
 
     private void Awake()
     {
         projectilePool = new ObjectPool<PlayerProjectile>(weaponData.projectilePrefab, prewarmCount);
         animator = GetComponent<Animator>();
-        muzzleEffectObj = Instantiate(muzzleEffectPrefab, shootingPoint.position, shootingPoint.rotation, shootingPoint);
+        GameObject muzzleEffectObj = Instantiate(weaponData.muzzleEffectPrefab, shootingPoint.position, shootingPoint.rotation, shootingPoint);
         muzzleEffect = muzzleEffectObj.GetComponent<ParticleSystem>();
     }
 
@@ -65,7 +68,7 @@ public class PlayerShooting : MonoBehaviour
         if (aimDir.sqrMagnitude < 0.0001f)
             return;
 
-        playerBody.rotation = Quaternion.LookRotation(aimDir);
+        model.rotation = Quaternion.LookRotation(aimDir);
     }
 
     private void StartFiring()
@@ -130,5 +133,10 @@ public class PlayerShooting : MonoBehaviour
     public void AssignShootingPoint(GameObject obj)
     {
         shootingPoint = obj.transform.Find("ShootingPoint");
+    }
+
+    private void AmmoTextUpdate(int ammoCurrent, int ammoMax)
+    {
+        ammoText.text = $"{ammoCurrent}/{ammoMax}";
     }
 }

@@ -5,7 +5,7 @@ public class ProjectileDataSO : ScriptableObject
 {
     public float speed;
     public float damage;
-    public GameObject muzzleEffectPrefab;
+    public float maxRange;
     public GameObject impactEffectPrefab;
     public GameObject trailEffectPrefab;
 }
