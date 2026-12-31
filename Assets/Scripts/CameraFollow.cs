@@ -28,19 +28,21 @@ public class CameraFollow : MonoBehaviour
     [SerializeField] private float zoomOutStepAmount;
     [SerializeField] private float zoomDuration = 1f;
 
+    private const float LookHeight = 1.5f;
+
     private Coroutine zoomRoutine;
     private Vector3 currentVelocity;
     private Vector3 followPoint;
-    private float targetHeight, targetOffsetY;
+    private float baseHeight, targetHeight;
     private float spinAngle, currentSpin, targetSpin, spinAcceleration;
     private float swingPhase, nextChangeTime;
 
     private void Awake()
     {
         Instance = this;
+        baseHeight = height;
         targetHeight = height;
-        targetOffsetY = planarOffset.y;
-        swingPhase = Random.Range(0f, Mathf.PI * 0.5f);
+        swingPhase = Random.Range(0f, Mathf.PI * 2f);
     }
 
     private void Start()
@@ -67,11 +69,15 @@ public class CameraFollow : MonoBehaviour
 
         followPoint = Vector3.SmoothDamp(followPoint, target.position, ref currentVelocity, smoothTime);
 
-        Vector3 offset = new Vector3(planarOffset.x, height - followPoint.y, planarOffset.y);
+        // Yükseklik arttıkça yatay mesafe de aynı oranda artar, eğim sabit kalır
+        float lookY = followPoint.y + LookHeight;
+        float scale = (height - lookY) / Mathf.Max(baseHeight - lookY, 0.01f);
+        Vector3 offset = new Vector3(planarOffset.x * scale, height - followPoint.y, planarOffset.y * scale);
+
         transform.position = followPoint + Quaternion.Euler(0f, yaw, 0f) * offset;
 
         float distance = new Vector2(offset.x, offset.z).magnitude;
-        float pitch = Mathf.Atan2(offset.y - 1.5f, distance) * Mathf.Rad2Deg;
+        float pitch = Mathf.Atan2(offset.y - LookHeight, distance) * Mathf.Rad2Deg;
         float heading = distance > 0.01f ? Mathf.Atan2(-offset.x, -offset.z) * Mathf.Rad2Deg : 0f;
         transform.rotation = Quaternion.Euler(pitch, heading + yaw, 0f);
     }
@@ -81,7 +87,6 @@ public class CameraFollow : MonoBehaviour
     public void ZoomOutStep()
     {
         targetHeight += zoomOutStepAmount;
-        targetOffsetY += 1.5f;
 
         if (zoomRoutine != null) StopCoroutine(zoomRoutine);
         zoomRoutine = StartCoroutine(ZoomRoutine());
@@ -90,7 +95,6 @@ public class CameraFollow : MonoBehaviour
     private IEnumerator ZoomRoutine()
     {
         float startHeight = height;
-        float startOffsetY = planarOffset.y;
         float elapsed = 0f;
 
         while (elapsed < zoomDuration)
@@ -98,7 +102,6 @@ public class CameraFollow : MonoBehaviour
             elapsed += Time.deltaTime;
             float t = Mathf.SmoothStep(0f, 1f, elapsed / zoomDuration);
             height = Mathf.Lerp(startHeight, targetHeight, t);
-            planarOffset.y = Mathf.Lerp(startOffsetY, targetOffsetY, t);
             yield return null;
         }
 
