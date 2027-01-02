@@ -45,7 +45,7 @@ GameObject:
   - component: {fileID: 440567553417909639}
   - component: {fileID: 7327739058562668828}
   - component: {fileID: 4091104159292882019}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: RectangularPrism
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -158,11 +158,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 99b17fe70512da7228796818df77303f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy
-  data: {fileID: 11400000, guid: 8f118e324ea64b4caa019ee543491f95, type: 2}
-  hopHeight: 0.15
-  hopFrequency: 6
-  tiltAngle: 15
-  visualRoot: {fileID: 4926959838049690945}
+  enemyData: {fileID: 0}
+  healthBarImage: {fileID: 0}
+  model: {fileID: 0}
+  animator: {fileID: 0}
+  starEmitterPrefab: {fileID: 0}
 --- !u!54 &4091104159292882019
 Rigidbody:
   m_ObjectHideFlags: 0

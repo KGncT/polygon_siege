@@ -163,7 +163,7 @@ GameObject:
   - component: {fileID: 585879296818866099}
   - component: {fileID: 1972735929850238790}
   - component: {fileID: 5729076741143993892}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: BlueMonster
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -251,6 +251,7 @@ MonoBehaviour:
   healthBarImage: {fileID: 4485902837686762236}
   model: {fileID: 6222212854659899132}
   animator: {fileID: 1695772707162471106}
+  starEmitterPrefab: {fileID: 0}
 --- !u!1 &6222212854659899132
 GameObject:
   m_ObjectHideFlags: 0
